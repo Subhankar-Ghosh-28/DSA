@@ -3,7 +3,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-class Solution
+class BFS
 {
 private:
     bool check(int start, int v, vector<int> adj[], int color[])
@@ -60,6 +60,51 @@ public:
     }
 };
 
+class DFS
+{
+public:
+    bool dfs(int node, int col, vector<int> adj[], int color[])
+    {
+        color[node] = col;
+
+        for (auto it : adj[node])
+        {
+            if (color[it] == -1)
+            {
+                dfs(it, !col, adj, color);
+            }
+            else if (color[it] == col)
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+    bool isBipartite(int v, vector<int> adj[])
+    {
+        int color[v];
+
+        for (int i = 0; i < v; i++)
+        {
+            color[i] = -1;
+        }
+
+        for (int i = 0; i < v; i++)
+        {
+            if (color[i] == -1)
+            {
+                if (dfs(i, 0, adj, color) == false)
+                {
+                    return false;
+                }
+            }
+        }
+        return true;
+        // TC->O(N) + O(2E);
+        // SC->O(N);
+    }
+};
+
 int main()
 {
     int v = 6;
@@ -77,7 +122,7 @@ int main()
     addEdge(2, 3);
     addEdge(3, 5);
 
-    Solution solution;
+    DFS solution;
     cout << (solution.isBipartite(v, adj) ? "Bipartite graph" : "Not a bipartite graph") << '\n';
 
     return 0;
